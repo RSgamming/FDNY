@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire Department of New York (FDNY) — Official Departmental Portal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather for authoritative municipal branding -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp institutional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style1.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fdny: {
+                            red: '#B31B1B',
+                            darkred: '#8C1313',
+                            navy: '#0B1F3A',
+                            darknavy: '#061224',
+                            light: '#F4F6F9',
+                            border: '#DCE2EC',
+                            brass: '#C59B27'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+</head>
+<body class="flex flex-col min-h-screen font-sans antialiased selection:bg-fdny-red selection:text-white">
+
+    <!-- TOP MUNICIPAL STATUS & ROLEPLAY NOTICE BAR -->
+    <div class="bg-fdny-darknavy text-white text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-semibold tracking-wider uppercase text-slate-200">Official Departmental Portal</span>
+                <span class="text-slate-500">|</span>
+                <span class="text-fdny-brass font-medium">FDNY Roleplay Community</span>
+            </div>
+            <div class="flex items-center space-x-4 text-slate-300">
+                <span class="hidden md:inline"><i class="fa-solid fa-shield-halved text-fdny-red mr-1.5"></i>Emergency Services Information System</span>
+                <button onclick="navigateTo('recruitment')" class="text-white hover:text-fdny-brass font-semibold underline underline-offset-2 transition">
+                    Recruitment Status: OPEN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PERSISTENT DEPARTMENTAL HEADER -->
+    <header class="bg-fdny-navy text-white shadow-lg sticky top-0 z-40 border-b-4 border-fdny-red">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-4">
+                <!-- Brand & Seal Placeholder -->
+                <div onclick="navigateTo('home')" class="flex items-center space-x-4 cursor-pointer group">
+                    <!-- FDNY Department Seal / Logo Placeholder Frame -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/10 border-2 border-dashed border-fdny-brass flex flex-col items-center justify-center text-center p-1.5 shrink-0 group-hover:bg-white/15 transition shadow-inner" title="Drop FDNY Department Seal / Logo Here (1:1)">
+                        <i class="fa-solid fa-shield-halved text-fdny-brass text-lg sm:text-xl mb-0.5"></i>
+                        <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-tight leading-tight text-white/90">FDNY Seal<br>Placeholder</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-fdny-brass">City of New York • Roleplay Division</span>
+                        </div>
+                        <h1 class="font-serif text-lg sm:text-2xl lg:text-3xl font-black tracking-tight text-white leading-tight">
+                            FIRE DEPARTMENT OF NEW YORK
+                        </h1>
+                        <p class="text-xs sm:text-sm font-medium text-slate-300 tracking-wide mt-0.5">
+                            Service, Dedication &amp; Bravery.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-3 rounded-lg bg-white/10 hover:bg-fdny-red text-white focus:outline-none transition" aria-label="Toggle Navigation Menu">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation Bar -->
+        <nav class="hidden lg:block bg-fdny-darknavy/90 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <ul id="desktop-nav-list" class="flex items-center justify-between space-x-1 py-1">
+                    <!-- Nav items injected via JS for clean active state management -->
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-nav-drawer" class="hidden lg:hidden bg-fdny-darknavy border-t border-white/15 px-4 pt-2 pb-4 space-y-1 shadow-2xl">
+            <!-- Mobile nav items injected via JS -->
+        </div>
+    </header>
+
+    <!-- MAIN DYNAMIC VIEWPORT CONTAINER -->
+    <main id="app-content" class="flex-grow">
+        <!-- Active view renders dynamically here -->
+    </main>
+
+    <!-- PERSISTENT MUNICIPAL FOOTER -->
+    <footer class="bg-fdny-darknavy text-slate-300 border-t-4 border-fdny-red mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+                <!-- Column 1: Seal & Identity -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-14 h-14 rounded-full bg-white/5 border-2 border-dashed border-fdny-brass flex flex-col items-center justify-center text-center p-1 shrink-0">
+                            <i class="fa-solid fa-shield text-fdny-brass text-sm"></i>
+                            <span class="text-[8px] font-bold uppercase text-white/80 leading-none mt-0.5">Seal<br>Slot</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif font-bold text-white text-base leading-snug">FIRE DEPARTMENT OF NEW YORK</h3>
+                            <p class="text-xs text-fdny-brass font-medium">Service, Dedication &amp; Bravery.</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Official Public Information &amp; Departmental Portal for the Fire Department of New York Roleplay Community. Committed to discipline, teamwork, and public safety excellence.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Navigation -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-4 border-l-2 border-fdny-red pl-2.5">Departmental Portal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-white transition">Home Overview</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-white transition">About Us &amp; Core Values</button></li>
+                        <li><button onclick="navigateTo('divisions')" class="hover:text-white transition">Operational Divisions</button></li>
+                        <li><button onclick="navigateTo('directorate')" class="hover:text-white transition">Office of the Directorate</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Career & Operations -->
+                <div>
+                    <h4 class="text-white font-bold uppercase tracking-wider text-xs mb-4 border-l-2 border-fdny-red pl-2.5">Training &amp; Careers</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button onclick="navigateTo('academy')" class="hover:text-white transition">FDNY Training Academy</button></li>
+                        <li><button onclick="navigateTo('recruitment')" class="hover:text-white transition">Recruitment &amp; Eligibility</button></li>
+                        <li><button onclick="navigateTo('news')" class="hover:text-white transition">News &amp; Official Circulars</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-white transition">Contact &amp; Inquiries</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Official Disclaimer Box -->
+                <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                    <div class="flex items-center space-x-2 text-fdny-brass font-bold text-xs uppercase tracking-wider mb-2">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Community Disclaimer</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        This portal operates exclusively for the <strong>FDNY Roleplay Community</strong>. We are not affiliated with, endorsed by, or connected to the real-world New York City Fire Department or any municipal government agency.
+                    </p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>&copy; 2026 Fire Department of New York (FDNY Roleplay Community). All Rights Reserved.</p>
+                <p class="text-slate-500">Municipal Departmental Information System • Version 4.2</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GLOBAL MODAL SYSTEM (For Announcements, Division Details, Platform Links, and Confirmations) -->
+    <div id="portal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-fdny-darknavy/80 backdrop-blur-sm p-4" onclick="closeModalOnBackdrop(event)">
+        <div class="bg-white rounded-xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 animate-[fadeSlideIn_0.2s_ease-out]" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="bg-fdny-navy text-white px-6 py-4 flex items-center justify-between border-b-4 border-fdny-red">
+                <div class="flex items-center space-x-2.5">
+                    <i id="modal-icon" class="fa-solid fa-bullhorn text-fdny-brass"></i>
+                    <span id="modal-badge" class="text-xs font-bold uppercase tracking-wider text-fdny-brass">Official Notice</span>
+                </div>
+                <button onclick="closeModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition" aria-label="Close Modal">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <!-- Modal Body -->
+            <div id="modal-body" class="p-6 max-h-[75vh] overflow-y-auto">
+                <!-- Dynamic Modal Content -->
+            </div>
+            <!-- Modal Footer -->
+            <div class="bg-fdny-light px-6 py-3.5 border-t border-slate-200 flex justify-end space-x-3">
+                <button onclick="closeModal()" class="px-5 py-2 rounded-lg bg-fdny-navy hover:bg-fdny-darknavy text-white text-sm font-semibold transition">
+                    Close Window
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION STATE & DYNAMIC RENDERING ENGINE -->
+    <script>
+        // =========================================================================
+        // 1. DEPARTMENTAL DATA REPOSITORY
+        // =========================================================================
+        const NAV_ITEMS = [
+            { id: 'home', label: 'Home', icon: 'fa-house' },
+            { id: 'about', label: 'About Us', icon: 'fa-building-shield' },
+            { id: 'divisions', label: 'Divisions', icon: 'fa-sitemap' },
+            { id: 'directorate', label: 'Directorate', icon: 'fa-user-tie' },
+            { id: 'academy', label: 'Academy', icon: 'fa-graduation-cap' },
+            { id: 'recruitment', label: 'Recruitment', icon: 'fa-user-plus' },
+            { id: 'news', label: 'News & Updates', icon: 'fa-newspaper' },
+            { id: 'contact', label: 'Contact', icon: 'fa-envelope' }
+        ];
+
+        const OVERVIEW_CARDS = [
+            {
+                title: 'Fire Suppression',
+                description: 'Fire response and suppression operations.',
+                detail: 'Rapid engine and ladder company deployment for structural fires, rescues, and hazard containment across all boroughs.',
+                icon: 'fa-fire-extinguisher',
+                targetDivision: 'Fire Suppression'
+            },
+            {
+                title: 'Emergency Medical Services',
+                description: 'Medical response and emergency patient care.',
+                detail: 'Pre-hospital Basic Life Support (BLS) and Advanced Life Support (ALS) units delivering critical patient stabilization.',
+                icon: 'fa-truck-medical',
+                targetDivision: 'EMS'
+            },
+            {
+                title: 'Special Operations',
+                description: 'Specialist rescue and emergency response.',
+                detail: 'Technical rescue, hazardous materials response, heavy extrication, and high-angle tactical emergency operations.',
+                icon: 'fa-helmet-safety',
+                targetDivision: 'Special Operations'
+            },
+            {
+                title: 'Training & Development',
+                description: 'Personnel education and professional development.',
+                detail: 'Structured probationary academy instruction, officer leadership courses, and continuing tactical certifications.',
+                icon: 'fa-award',
+                targetDivision: 'Training Division'
+            }
+        ];
+
+        const ANNOUNCEMENTS = [
+            {
+                id: 'ann-1',
+                category: 'Directorate Announcements',
+                title: 'Directorate Circular 2026-04: Departmental Command Readiness & Operational Standards',
+                date: 'November 24, 2026',
+                shortDesc: 'Updated departmental standard operating procedures, apparatus staffing protocols, and uniform compliance effective immediately.',
+                fullContent: 'The Office of the Directorate hereby issues Circular 2026-04 establishing revised apparatus staffing minimums and radio discipline benchmarks across all active tours. All Division Chiefs and Departmental Supervisors are instructed to brief company personnel prior to shift commencement. Full compliance ensures peak operational readiness across Fire Suppression, EMS, and Special Operations commands.'
+            },
+            {
+                id: 'ann-2',
+                category: 'Recruitment Openings',
+                title: 'Probationary Firefighter & EMT Intake — Cycle 14 Now Open',
+                date: 'November 20, 2026',
+                shortDesc: 'Applications are officially open for motivated individuals seeking entry into Fire Suppression and Emergency Medical Services.',
+                fullContent: 'The FDNY Recruitment Bureau is proud to announce that Cycle 14 applications are now open. Candidates interested in serving as Probationary Firefighters or Emergency Medical Technicians are encouraged to review our eligibility checklist, join the official Discord communications server, and submit their formal application before the intake window closes.'
+            },
+            {
+                id: 'ann-3',
+                category: 'Training Schedules',
+                title: 'FDNY Training Academy: Basic Firefighting & EVOC Practical Evaluations',
+                date: 'November 16, 2026',
+                shortDesc: 'Scheduled practical evolutions at the Randall’s Island Drill Yard for current probationary classes and cadet cohorts.',
+                fullContent: 'All active Probationary Recruits and Cadets must report to the FDNY Training Academy drill yard 15 minutes prior to scheduled evolution times. Modules covered this week include forcible entry, hoseline advancement, primary search procedures, and Emergency Vehicle Operator Course (EVOC) apparatus maneuvering.'
+            },
+            {
+                id: 'ann-4',
+                category: 'Departmental Updates',
+                title: 'Fleet Modernization: New Rescue & Marine Apparatus Placed Into Service',
+                date: 'November 10, 2026',
+                shortDesc: 'Updated heavy rescue units and coastal patrol vessels have completed inspection and entered active departmental rotation.',
+                fullContent: 'Following rigorous technical testing by Administration and Special Operations command staff, upgraded heavy rescue apparatus and Marine Rescue vessels have been commissioned into active service. Personnel assigned to specialized units must complete familiarization checklists prior to operating newly assigned equipment.'
+            },
+            {
+                id: 'ann-5',
+                category: 'Administrative Notices',
+                title: 'Personnel Roster Audit & Security Authorization Policy Reminder',
+                date: 'November 04, 2026',
+                shortDesc: 'Mandatory verification of departmental credentials and strict adherence to personnel information privacy guidelines.',
+                fullContent: 'In accordance with Directorate administrative policy, all departmental personnel records and rank rosters undergo periodic verification. Please note that personnel information is strictly published only with formal authorization from the Office of the Directorate.'
+            }
+        ];
+
+        const CORE_VALUES = [
+            {
+                name: 'Integrity',
+                icon: 'fa-scale-balanced',
+                description: 'Upholding the highest ethical and moral standards in every action, both on and off duty, earning the unwavering trust of our community.'
+            },
+            {
+                name: 'Discipline',
+                icon: 'fa-shield-halved',
+                description: 'Maintaining composure, adherence to chain of command, and strict operational readiness under high-pressure emergency conditions.'
+            },
+            {
+                name: 'Professionalism',
+                icon: 'fa-medal',
+                description: 'Demonstrating courtesy, competence, and pride in our uniform, apparatus, and conduct during every public interaction.'
+            },
+            {
+                name: 'Teamwork',
+                icon: 'fa-people-group',
+                description: 'Operating as a unified force where every firefighter, EMT, specialist, and officer relies upon one another to accomplish the mission.'
+            },
+            {
+                name: 'Accountability',
+                icon: 'fa-clipboard-check',
+                description: 'Taking full responsibility for our decisions, safety procedures, and departmental duties at every level of the organization.'
+            },
+            {
+                name: 'Commitment',
+                icon: 'fa-heart-pulse',
+                description: 'Remaining steadfast in our dedication to protecting life, safeguarding property, and continuously improving our emergency craft.'
+            }
+        ];
+
+        const DIVISIONS_DATA = [
+            {
+                name: 'Fire Suppression',
+                code: 'DIV-01 • OPERATIONS',
+                icon: 'fa-fire-flame-curved',
+                shortResp: 'Firefighting and fire-related emergencies.',
+                description: 'The backbone of the Fire Department of New York, operating Engine and Ladder companies dedicated to rapid fire extinguishment, structural ventilation, search and rescue, and property conservation.',
+                responsibilities: [
+                    'Structural fire suppression and interior attack operations',
+                    'Forcible entry, search and rescue, and roof/vertical ventilation',
+                    'Hydrant water supply management and exposure protection',
+                    'First-responder stabilization at motor vehicle collisions and alarms'
+                ],
+                leadership: 'Division Chief of Fire Suppression (Command Slot)'
+            },
+            {
+                name: 'EMS',
+                code: 'DIV-02 • MEDICAL',
+                icon: 'fa-truck-medical',
+                shortResp: 'Emergency medical services.',
+                description: 'Providing rapid pre-hospital emergency medical care, trauma stabilization, and patient transport through Basic Life Support (BLS) and Advanced Life Support (ALS) ambulance units.',
+                responsibilities: [
+                    '911 emergency medical response and triage management',
+                    'Advanced cardiac life support and trauma intervention',
+                    'Mass Casualty Incident (MCI) medical sector coordination',
+                    'Rehabilitation and medical monitoring on extended firegrounds'
+                ],
+                leadership: 'Division Chief of EMS Operations (Command Slot)'
+            },
+            {
+                name: 'HEMS',
+                code: 'DIV-03 • AVIATION MEDICAL',
+                icon: 'fa-helicopter',
+                shortResp: 'Helicopter emergency medical support.',
+                description: 'Specialized airborne medical evacuation and critical care transport unit bridging rapid flight response with advanced trauma and medical intervention.',
+                responsibilities: [
+                    'Rapid airborne medical evacuation (MEDEVAC) from critical scenes',
+                    'Inter-facility critical care patient air transport',
+                    'Aerial reconnaissance and Landing Zone (LZ) coordination with ground units',
+                    'Remote or hard-to-access terrain casualty extraction'
+                ],
+                leadership: 'HEMS Flight & Medical Commander (Command Slot)'
+            },
+            {
+                name: 'Marine Rescue',
+                code: 'DIV-04 • MARITIME',
+                icon: 'fa-anchor',
+                shortResp: 'Water-based rescue operations.',
+                description: 'Protecting waterways, harbors, and coastal perimeters through specialized fireboats, rapid response craft, and surface/sub-surface water rescue teams.',
+                responsibilities: [
+                    'Marine vessel firefighting and waterfront structural support',
+                    'Swift-water, open-harbor, and ice/cold-water swimmer rescues',
+                    'High-capacity marine water pumping operations for land units',
+                    'Maritime search and recovery coordination'
+                ],
+                leadership: 'Marine Operations Chief (Command Slot)'
+            },
+            {
+                name: 'Special Operations',
+                code: 'DIV-05 • SOC',
+                icon: 'fa-helmet-safety',
+                shortResp: 'Specialist emergency response.',
+                description: 'Elite technical rescue companies, Squad units, and Hazardous Materials specialists trained for complex, high-risk emergencies exceeding standard operational scope.',
+                responsibilities: [
+                    'Structural collapse, trench, and confined-space technical rescue',
+                    'High-angle rope rescue and heavy machinery extrication',
+                    'Hazardous Materials (HazMat) containment and decontamination',
+                    'Specialized tactical support for major multi-agency incidents'
+                ],
+                leadership: 'Chief of Special Operations Command (Command Slot)'
+            },
+            {
+                name: 'Administration',
+                code: 'DIV-06 • HQ ADMIN',
+                icon: 'fa-building-columns',
+                shortResp: 'Departmental management and administration.',
+                description: 'Overseeing internal governance, human resources, policy drafting, internal affairs, logistics, and official departmental communications.',
+                responsibilities: [
+                    'Personnel record management, promotions, and roster audits',
+                    'Standard Operating Procedure (SOP) drafting and policy enforcement',
+                    'Fleet logistics, station allocations, and equipment quartermastering',
+                    'Public affairs, inter-departmental liaison, and recruitment processing'
+                ],
+                leadership: 'Assistant Commissioner of Administration (Command Slot)'
+            },
+            {
+                name: 'Training Division',
+                code: 'DIV-07 • ACADEMY',
+                icon: 'fa-graduation-cap',
+                shortResp: 'Personnel training and development.',
+                description: 'Dedicated to molding probationary recruits into disciplined emergency responders and delivering advanced tactical certifications for active personnel.',
+                responsibilities: [
+                    'Probationary Firefighter and EMT Academy instruction',
+                    'Cadet development programs and foundational mentorship',
+                    'Apparatus driver/operator (EVOC) and specialist certifications',
+                    'Officer leadership development and departmental drills'
+                ],
+                leadership: 'Chief of Training & Academy Commandant (Command Slot)'
+            }
+        ];
+
+        const DIRECTORATE_HIERARCHY = [
+            {
+                rankNumber: '01',
+                title: 'Director',
+                tier: 'Executive Command',
+                badgeColor: 'bg-fdny-red text-white',
+                description: 'Supreme executive authority responsible for the overall strategic vision, departmental governance, external relations, and operational integrity of the FDNY Roleplay Community.',
+                status: 'Authorized Executive Slot'
+            },
+            {
+                rankNumber: '02',
+                title: 'Co-Director',
+                tier: 'Executive Command',
+                badgeColor: 'bg-fdny-red text-white',
+                description: 'Assists the Director in executive decision-making, policy ratification, inter-departmental coordination, and assumes full command authority in the Director’s absence.',
+                status: 'Authorized Executive Slot'
+            },
+            {
+                rankNumber: '03',
+                title: 'Deputy Commissioner',
+                tier: 'Senior Administrative Command',
+                badgeColor: 'bg-fdny-navy text-white',
+                description: 'Oversees major departmental bureaus, administrative compliance, disciplinary standards, and translates executive directives into actionable operational frameworks.',
+                status: 'Authorized Command Slot'
+            },
+            {
+                rankNumber: '04',
+                title: 'Assistant Commissioner',
+                tier: 'Senior Administrative Command',
+                badgeColor: 'bg-fdny-navy text-white',
+                description: 'Directs specialized administrative portfolios including Human Resources, Academy Standards, Fleet Logistics, and Bureau oversight.',
+                status: 'Authorized Command Slot'
+            },
+            {
+                rankNumber: '05',
+                title: 'Division Chiefs',
+                tier: 'Operational Division Command',
+                badgeColor: 'bg-slate-800 text-white',
+                description: 'Commanding officers of individual operational divisions (Fire Suppression, EMS, HEMS, Marine Rescue, Special Operations, Training), ensuring unit readiness and field excellence.',
+                status: 'Authorized Division Command'
+            },
+            {
+                rankNumber: '06',
+                title: 'Departmental Supervisors',
+                tier: 'Field & Company Supervision',
+                badgeColor: 'bg-slate-700 text-white',
+                description: 'Frontline officers and company supervisors responsible for shift briefings, apparatus deployment, probationary mentorship, and on-scene tactical accountability.',
+                status: 'Authorized Supervisory Tier'
+            }
+        ];
+
+        const ACADEMY_MODULES = [
+            {
+                id: 'intro',
+                title: 'Academy Introduction',
+                subtitle: 'Foundation of Service & Discipline',
+                icon: 'fa-landmark',
+                overview: 'The FDNY Training Academy serves as the gateway into our department. Every candidate enters as a Probationary Recruit and undergoes structured instruction rooted in discipline, respect for the chain of command, and tactical proficiency.',
+                highlights: [
+                    'Orientation to FDNY values, radio codes, and departmental protocols',
+                    'Uniform standards, apparatus inspection, and station etiquette',
+                    'Structured mentorship from certified Academy Instructors'
+                ]
+            },
+            {
+                id: 'recruit',
+                title: 'Recruitment Training',
+                subtitle: 'Probationary Entry Curriculum',
+                icon: 'fa-user-check',
+                overview: 'Designed for newly accepted applicants, Recruitment Training builds core emergency response habits before specialization into field companies.',
+                highlights: [
+                    'Incident Command System (ICS) fundamentals and scene safety',
+                    'Basic life-safety tools, PPE donning drills, and accountability tags',
+                    'Written and practical probationary graduation evaluations'
+                ]
+            },
+            {
+                id: 'fire',
+                title: 'Fire Suppression Training',
+                subtitle: 'Engine & Ladder Company Evolutions',
+                icon: 'fa-fire-extinguisher',
+                overview: 'Intensive hands-on firefighting instruction preparing recruits to operate safely and decisively inside hazardous structural environments.',
+                highlights: [
+                    'Hoseline advancement, nozzle control, and water supply hookups',
+                    'Primary/secondary search techniques and victim drags',
+                    'Ground ladder placement, forcible entry, and ventilation tactics'
+                ]
+            },
+            {
+                id: 'ems',
+                title: 'EMS Training',
+                subtitle: 'Pre-Hospital Clinical & Trauma Care',
+                icon: 'fa-kit-medical',
+                overview: 'Comprehensive medical response training covering patient assessment, trauma stabilization, and seamless coordination on multi-unit incidents.',
+                highlights: [
+                    'Airway management, CPR/AED protocols, and hemorrhage control',
+                    'Trauma packaging, splinting, and ambulance transport operations',
+                    'Mass Casualty Incident (MCI) triage tag systems'
+                ]
+            },
+            {
+                id: 'soc',
+                title: 'Special Operations Training',
+                subtitle: 'Advanced Technical Rescue Certifications',
+                icon: 'fa-helmet-safety',
+                overview: 'Post-probationary advanced courses for seasoned members seeking assignment to Special Operations, Marine Rescue, or HEMS.',
+                highlights: [
+                    'High-angle rope rigging, confined space, and collapse rescue',
+                    'Hazardous materials identification and containment procedures',
+                    'Water rescue operations and aviation landing zone safety'
+                ]
+            },
+            {
+                id: 'cadet',
+                title: 'Cadet Development',
+                subtitle: 'Youth & Preparatory Mentorship Track',
+                icon: 'fa-seedling',
+                overview: 'A structured preparatory program designed to introduce aspiring members to departmental culture, teamwork, and basic emergency concepts.',
+                highlights: [
+                    'Guided ride-along observations with certified company officers',
+                    'Foundational fire safety education and drill yard familiarization',
+                    'Direct pathway preparation for full Probationary Recruitment'
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE MANAGEMENT & ROUTING
+        // =========================================================================
+        let currentPage = 'home';
+        let selectedNewsCategory = 'All';
+        let newsSearchQuery = '';
+        let divisionSearchQuery = '';
+        let activeAcademyTab = 'intro';
+        let recruitmentChecklist = {
+            age: false,
+            discord: false,
+            discipline: false,
+            roleplay: false
+        };
+
+        function navigateTo(pageId) {
+            if (!NAV_ITEMS.some(item => item.id === pageId)) {
+                pageId = 'home';
+            }
+            currentPage = pageId;
+            window.location.hash = pageId;
+            renderNavigation();
+            renderPage();
+            closeMobileMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderNavigation() {
+            const desktopList = document.getElementById('desktop-nav-list');
+            const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+            desktopList.innerHTML = NAV_ITEMS.map(item => {
+                const isActive = currentPage === item.id;
+                return `
+                    <li>
+                        <button onclick="navigateTo('${item.id}')"
+                            class="px-3.5 py-2.5 rounded-md text-xs xl:text-sm font-semibold tracking-wide transition flex items-center space-x-2 ${
+                                isActive
+                                ? 'bg-fdny-red text-white shadow-sm'
+                                : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                            }">
+                            <i class="fa-solid ${item.icon} text-xs ${isActive ? 'text-white' : 'text-fdny-brass'}"></i>
+                            <span>${item.label}</span>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+
+            mobileDrawer.innerHTML = NAV_ITEMS.map(item => {
+                const isActive = currentPage === item.id;
+                return `
+                    <button onclick="navigateTo('${item.id}')"
+                        class="w-full text-left px-4 py-3 rounded-lg text-sm font-semibold flex items-center space-x-3 transition ${
+                            isActive
+                            ? 'bg-fdny-red text-white'
+                            : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                        }">
+                        <i class="fa-solid ${item.icon} w-5 text-center ${isActive ? 'text-white' : 'text-fdny-brass'}"></i>
+                        <span>${item.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = drawer.classList.contains('hidden');
+            if (isHidden) {
+                drawer.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                drawer.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            drawer.classList.add('hidden');
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars');
+        }
+
+        // =========================================================================
+        // 3. HELPER COMPONENT: PHOTO PLACEHOLDER FRAME
+        // =========================================================================
+        function renderPhotoPlaceholder({ label, sublabel = 'Drop image URL or asset here', aspect = 'aspect-video', dark = false, icon = 'fa-camera' }) {
+            if (dark) {
+                return `
+                    <div class="photo-placeholder-dark ${aspect} w-full rounded-xl flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-5 py-4 max-w-md">
+                            <i class="fa-solid ${icon} text-fdny-brass text-2xl mb-2"></i>
+                            <p class="text-xs font-bold uppercase tracking-widest text-white">${label}</p>
+                            <p class="text-[11px] text-slate-300 mt-1">${sublabel}</p>
+                        </div>
+                    </div>
+                `;
+            }
+            return `
+                <div class="photo-placeholder ${aspect} w-full rounded-xl flex flex-col items-center justify-center text-center p-6 bg-slate-100/80">
+                    <div class="w-12 h-12 rounded-full bg-fdny-navy/10 text-fdny-navy flex items-center justify-center mb-2.5">
+                        <i class="fa-solid ${icon} text-lg"></i>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-fdny-navy">${label}</p>
+                    <p class="text-[11px] text-slate-500 mt-1 max-w-xs">${sublabel}</p>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 4. VIEW RENDERERS (ALL 8 PAGES)
+        // =========================================================================
+
+        // --- VIEW 1: HOME PAGE ---
+        function renderHomeView() {
+            const categories = ['All', 'Directorate Announcements', 'Recruitment Openings', 'Departmental Updates', 'Training Schedules', 'Administrative Notices'];
+            const filteredNews = selectedNewsCategory === 'All'
+                ? ANNOUNCEMENTS.slice(0, 4)
+                : ANNOUNCEMENTS.filter(a => a.category === selectedNewsCategory);
+
+            return `
+                <div class="view-section">
+                    <!-- B. HERO SECTION WITH DEDICATED APPARATUS PHOTO PLACEHOLDER -->
+                    <section class="relative bg-fdny-darknavy text-white border-b-4 border-fdny-brass overflow-hidden">
+                        <!-- Background Photo Placeholder Layer -->
+                        <div class="absolute inset-0 photo-placeholder-dark opacity-95 flex items-end justify-end p-4 sm:p-6 pointer-events-none">
+                            <div class="bg-black/40 border border-dashed border-white/30 rounded-lg px-3 py-1.5 text-[11px] text-slate-300 flex items-center space-x-2">
+                                <i class="fa-solid fa-image text-fdny-brass"></i>
+                                <span>Hero Background Photo Slot: FDNY Fire Apparatus / Firefighters (16:9 Wide)</span>
+                            </div>
+                        </div>
+
+                        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                            <div class="max-w-3xl">
+                                <div class="inline-flex items-center space-x-2 bg-fdny-red/90 border border-white/20 px-3.5 py-1.5 rounded-md text-xs font-bold uppercase tracking-widest mb-6 shadow">
+                                    <i class="fa-solid fa-fire-extinguisher"></i>
+                                    <span>Official Departmental Portal</span>
+                                </div>
+                                <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight drop-shadow">
+                                    FIRE DEPARTMENT OF NEW YORK
+                                </h2>
+                                <p class="mt-5 text-lg sm:text-xl text-slate-200 font-normal leading-relaxed max-w-2xl">
+                                    Dedicated to protecting lives, serving communities, and responding when it matters most.
+                                </p>
+                                <div class="mt-9 flex flex-col sm:flex-row gap-4">
+                                    <button onclick="navigateTo('about')" class="px-7 py-3.5 rounded-lg bg-fdny-red hover:bg-fdny-darkred text-white font-bold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center space-x-2">
+                                        <span>About Our Department</span>
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                    <button onclick="navigateTo('recruitment')" class="px-7 py-3.5 rounded-lg bg-white hover:bg-slate-100 text-fdny-navy font-bold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center space-x-2">
+                                        <i class="fa-solid fa-user-plus text-fdny-red"></i>
+                                        <span>Join FDNY</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- C. WELCOME MESSAGE SECTION -->
+                    <section class="py-16 bg-white border-b border-slate-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                                <div class="lg:col-span-7 space-y-5">
+                                    <div class="flex items-center space-x-2 text-fdny-red font-bold text-xs uppercase tracking-widest">
+                                        <span class="w-8 h-0.5 bg-fdny-red"></span>
+                                        <span>Official Departmental Address</span>
+                                    </div>
+                                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-fdny-navy leading-snug">
+                                        WELCOME TO THE FIRE DEPARTMENT OF NEW YORK
+                                    </h3>
+                                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed">
+                                        The Fire Department of New York is a dedicated emergency services organisation committed to protecting communities through professional firefighting, emergency medical response, rescue operations, and public service.
+                                    </p>
+                                    <p class="text-slate-700 text-base sm:text-lg leading-relaxed font-medium border-l-4 border-fdny-navy pl-4 bg-fdny-light py-3 pr-4 rounded-r-lg">
+                                        Our personnel operate with discipline, teamwork, and an unwavering commitment to public safety.
+                                    </p>
+                                    <div class="pt-2 flex flex-wrap gap-6 text-sm text-slate-600">
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check-circle text-fdny-red"></i>
+                                            <span class="font-semibold">24/7 Emergency Readiness</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check-circle text-fdny-red"></i>
+                                            <span class="font-semibold">Structured Chain of Command</span>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <i class="fa-solid fa-check-circle text-fdny-red"></i>
+                                            <span class="font-semibold">Accredited Academy Training</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="lg:col-span-5">
+                                    ${renderPhotoPlaceholder({
+                                        label: 'Departmental Honor Guard / Firehouse Photo',
+                                        sublabel: 'Recommended Aspect Ratio: 4:3 Municipal Portrait Frame',
+                                        aspect: 'aspect-[4/3]',
+                                        icon: 'fa-building-shield'
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- D. DEPARTMENT OVERVIEW (FOUR INFORMATION CARDS) -->
+                    <section class="py-16 bg-fdny-light">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center max-w-3xl mx-auto mb-12">
+                                <span class="text-xs font-bold uppercase tracking-widest text-fdny-red">Core Operational Pillars</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-fdny-navy mt-1">Department Overview</h3>
+                                <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                                    Coordinated emergency response and training bureaus serving across every operational tour.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                                ${OVERVIEW_CARDS.map(card => `
+                                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-fdny-red transition p-6 flex flex-col justify-between group">
+                                        <div>
+                                            <div class="w-12 h-12 rounded-lg bg-fdny-navy text-white group-hover:bg-fdny-red transition flex items-center justify-center mb-5 shadow-sm">
+                                                <i class="fa-solid ${card.icon} text-xl"></i>
+                                            </div>
+                                            <h4 class="font-serif text-lg font-bold text-fdny-navy group-hover:text-fdny-red transition">
+                                                ${card.title}
+                                            </h4>
+                                            <p class="text-sm font-semibold text-slate-800 mt-2">
+                                                ${card.description}
+                                            </p>
+                                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                                ${card.detail}
+                                            </p>
+                                        </div>
+                                        <div class="mt-6 pt-4 border-t border-slate-100">
+                                            <button onclick="navigateTo('divisions')" class="text-xs font-bold uppercase tracking-wider text-fdny-navy group-hover:text-fdny-red flex items-center space-x-1.5 transition">
+                                                <span>View Division</span>
+                                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- E. LATEST ANNOUNCEMENTS (NEWSROOM SECTION) -->
+                    <section class="py-16 bg-white border-t border-slate-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-widest text-fdny-red">Departmental Newsroom</span>
+                                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-fdny-navy mt-1">Latest Announcements</h3>
+                                </div>
+                                <button onclick="navigateTo('news')" class="self-start md:self-auto px-4 py-2 rounded-lg border border-fdny-navy text-fdny-navy hover:bg-fdny-navy hover:text-white text-xs font-bold uppercase tracking-wider transition">
+                                    All News &amp; Circulars <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                                </button>
+                            </div>
+
+                            <!-- Interactive Category Filter Pills -->
+                            <div class="flex flex-wrap gap-2 mb-8">
+                                ${categories.map(cat => `
+                                    <button onclick="filterHomeNews('${cat}')"
+                                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+                                            selectedNewsCategory === cat
+                                            ? 'bg-fdny-navy text-white border-fdny-navy'
+                                            : 'bg-fdny-light text-slate-700 border-slate-200 hover:border-fdny-navy'
+                                        }">
+                                        ${cat}
+                                    </button>
+                                `).join('')}
+                            </div>
+
+                            <!-- Announcements Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                ${filteredNews.map(item => `
+                                    <article class="bg-fdny-light/60 rounded-xl border border-slate-200 p-6 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2 mb-3">
+                                                <span class="px-2.5 py-1 rounded bg-fdny-navy/10 text-fdny-navy text-[11px] font-bold uppercase tracking-wide">
+                                                    ${item.category}
+                                                </span>
+                                                <span class="text-xs text-slate-500 font-medium">
+                                                    <i class="fa-regular fa-calendar mr-1"></i>${item.date}
+                                                </span>
+                                            </div>
+                                            <h4 class="font-serif text-lg font-bold text-fdny-navy leading-snug">
+                                                ${item.title}
+                                            </h4>
+                                            <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                                                ${item.shortDesc}
+                                            </p>
+                                        </div>
+                                        <div class="mt-5 pt-3 border-t border-slate-200/80 flex justify-end">
+                                            <button onclick="openAnnouncementModal('${item.id}')" class="text-xs font-bold uppercase tracking-wider text-fdny-red hover:text-fdny-darkred flex items-center space-x-1.5 transition">
+                                                <span>Read Full Bulletin</span>
+                                                <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
+                                            </button>
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- F. RECRUITMENT BANNER -->
+                    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+                        <div class="bg-gradient-to-r from-fdny-navy via-fdny-darknavy to-fdny-red rounded-2xl p-8 sm:p-12 text-white shadow-xl border border-white/10 relative overflow-hidden">
+                            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                                <div class="max-w-2xl space-y-3">
+                                    <span class="inline-block px-3 py-1 rounded bg-white/15 text-fdny-brass text-xs font-bold uppercase tracking-widest">
+                                        Career &amp; Volunteer Opportunities
+                                    </span>
+                                    <h3 class="font-serif text-2xl sm:text-4xl font-black tracking-tight">
+                                        SERVE YOUR COMMUNITY. BECOME FDNY.
+                                    </h3>
+                                    <p class="text-base sm:text-lg text-slate-200 font-medium">
+                                        Interested in joining our department?
+                                    </p>
+                                    <p class="text-sm text-slate-300 leading-relaxed">
+                                        Explore opportunities, learn about our requirements, and begin your journey with FDNY.
+                                    </p>
+                                </div>
+                                <div class="shrink-0">
+                                    <button onclick="navigateTo('recruitment')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white hover:bg-slate-100 text-fdny-navy font-extrabold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center space-x-2.5">
+                                        <span>EXPLORE RECRUITMENT</span>
+                                        <i class="fa-solid fa-arrow-right text-fdny-red"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        // --- VIEW 2: ABOUT US ---
+        function renderAboutView() {
+            return `
+                <div class="view-section">
+                    <!-- Page Header Banner -->
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Departmental Profile &amp; Heritage</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">ABOUT THE FIRE DEPARTMENT</h2>
+                            <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                                Tradition, professionalism, and dedicated emergency service across the Fire Department of New York Roleplay Community.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+                        <!-- Department Introduction & History -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                            <div class="lg:col-span-7 space-y-6">
+                                <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+                                    <h3 class="font-serif text-2xl font-bold text-fdny-navy border-b border-slate-200 pb-3">
+                                        Department Introduction &amp; History
+                                    </h3>
+                                    <p class="text-slate-700 leading-relaxed">
+                                        Established to uphold the proud legacy of municipal firefighting and emergency medical response, the <strong>Fire Department of New York (FDNY) Roleplay Community</strong> brings together dedicated individuals committed to realistic, disciplined, and community-centered emergency services.
+                                    </p>
+                                    <p class="text-slate-700 leading-relaxed">
+                                        From our earliest company formations to a multi-bureau operational force encompassing Fire Suppression, EMS, HEMS, Marine Rescue, and Special Operations, our department has continuously evolved to meet complex emergency scenarios with precision and camaraderie.
+                                    </p>
+                                    <div class="pt-2 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                                        <div class="bg-fdny-light p-3.5 rounded-lg border border-slate-200 text-center">
+                                            <span class="block font-serif text-2xl font-black text-fdny-red">7</span>
+                                            <span class="text-xs font-bold uppercase text-fdny-navy">Active Divisions</span>
+                                        </div>
+                                        <div class="bg-fdny-light p-3.5 rounded-lg border border-slate-200 text-center">
+                                            <span class="block font-serif text-2xl font-black text-fdny-red">6</span>
+                                            <span class="text-xs font-bold uppercase text-fdny-navy">Command Tiers</span>
+                                        </div>
+                                        <div class="bg-fdny-light p-3.5 rounded-lg border border-slate-200 text-center col-span-2 sm:col-span-1">
+                                            <span class="block font-serif text-2xl font-black text-fdny-red">100%</span>
+                                            <span class="text-xs font-bold uppercase text-fdny-navy">Public Dedication</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Mission Statement Callout -->
+                                <div class="bg-fdny-navy text-white rounded-xl p-6 sm:p-8 border-l-8 border-fdny-red shadow-md">
+                                    <div class="flex items-center space-x-2 text-fdny-brass text-xs font-bold uppercase tracking-widest mb-2">
+                                        <i class="fa-solid fa-bullseye"></i>
+                                        <span>Official Mission Statement</span>
+                                    </div>
+                                    <blockquote class="font-serif text-lg sm:text-xl font-bold leading-relaxed italic">
+                                        “To maintain a disciplined, professional, and dependable emergency services organisation dedicated to protecting life, property, and the community.”
+                                    </blockquote>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-5 space-y-6">
+                                ${renderPhotoPlaceholder({
+                                    label: 'Historic Firehouse / Apparatus Fleet Photo',
+                                    sublabel: 'Place historical or headquarters station photo here (4:3)',
+                                    aspect: 'aspect-[4/3]',
+                                    icon: 'fa-landmark'
+                                })}
+
+                                <!-- Departmental Responsibilities -->
+                                <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+                                    <h4 class="font-serif text-lg font-bold text-fdny-navy mb-4 flex items-center space-x-2">
+                                        <i class="fa-solid fa-list-check text-fdny-red"></i>
+                                        <span>Departmental Responsibilities</span>
+                                    </h4>
+                                    <ul class="space-y-3 text-sm text-slate-700">
+                                        <li class="flex items-start space-x-2.5">
+                                            <i class="fa-solid fa-check text-fdny-red mt-1"></i>
+                                            <span>Immediate fire suppression, search and rescue, and hazard mitigation across urban and industrial zones.</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2.5">
+                                            <i class="fa-solid fa-check text-fdny-red mt-1"></i>
+                                            <span>Pre-hospital emergency medical care (BLS/ALS) and airborne trauma evacuation.</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2.5">
+                                            <i class="fa-solid fa-check text-fdny-red mt-1"></i>
+                                            <span>Specialized maritime, technical collapse, and hazardous materials incident response.</span>
+                                        </li>
+                                        <li class="flex items-start space-x-2.5">
+                                            <i class="fa-solid fa-check text-fdny-red mt-1"></i>
+                                            <span>Continuous recruit education, officer development, and community fire-safety engagement.</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Core Values Grid -->
+                        <div>
+                            <div class="text-center max-w-2xl mx-auto mb-8">
+                                <span class="text-xs font-bold uppercase tracking-widest text-fdny-red">Guiding Principles</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-fdny-navy mt-1">Core Departmental Values</h3>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${CORE_VALUES.map(val => `
+                                    <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:border-fdny-navy transition">
+                                        <div class="w-11 h-11 rounded-lg bg-fdny-red/10 text-fdny-red flex items-center justify-center mb-4">
+                                            <i class="fa-solid ${val.icon} text-lg"></i>
+                                        </div>
+                                        <h4 class="font-serif text-lg font-bold text-fdny-navy">${val.name}</h4>
+                                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">${val.description}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 3: DIVISIONS ---
+        function renderDivisionsView() {
+            const filteredDivs = DIVISIONS_DATA.filter(d =>
+                d.name.toLowerCase().includes(divisionSearchQuery.toLowerCase()) ||
+                d.description.toLowerCase().includes(divisionSearchQuery.toLowerCase()) ||
+                d.shortResp.toLowerCase().includes(divisionSearchQuery.toLowerCase())
+            );
+
+            return `
+                <div class="view-section">
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Operational Structure</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">FDNY OPERATIONAL DIVISIONS</h2>
+                            <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                                Specialized bureaus working in unified coordination to protect lives, waterways, airspace, and departmental readiness.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <!-- Search / Filter Bar -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div class="relative w-full sm:w-96">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text"
+                                    value="${divisionSearchQuery}"
+                                    oninput="updateDivisionSearch(this.value)"
+                                    placeholder="Search divisions or responsibilities..."
+                                    class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-fdny-navy">
+                            </div>
+                            <span class="text-xs font-semibold text-slate-500">
+                                Showing <strong class="text-fdny-navy">${filteredDivs.length}</strong> of ${DIVISIONS_DATA.length} Departmental Divisions
+                            </span>
+                        </div>
+
+                        <!-- Divisions Cards Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${filteredDivs.map((div, idx) => `
+                                <div class="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between">
+                                    <div>
+                                        <!-- Division Photo / Patch Placeholder -->
+                                        <div class="p-4 pb-0">
+                                            ${renderPhotoPlaceholder({
+                                                label: `${div.name} Unit / Patch Photo`,
+                                                sublabel: 'Division Apparatus or Patch Placeholder (16:9)',
+                                                aspect: 'aspect-video',
+                                                icon: div.icon
+                                            })}
+                                        </div>
+
+                                        <div class="p-6">
+                                            <div class="flex items-center justify-between mb-2">
+                                                <span class="text-[11px] font-bold uppercase tracking-wider text-fdny-red">${div.code}</span>
+                                                <i class="fa-solid ${div.icon} text-fdny-navy"></i>
+                                            </div>
+                                            <h3 class="font-serif text-xl font-bold text-fdny-navy">${div.name}</h3>
+                                            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">${div.shortResp}</p>
+                                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                                ${div.description}
+                                            </p>
+
+                                            <div class="mt-4 pt-4 border-t border-slate-100">
+                                                <p class="text-xs font-bold uppercase text-fdny-navy mb-2">Core Responsibilities:</p>
+                                                <ul class="space-y-1.5 text-xs text-slate-600">
+                                                    ${div.responsibilities.slice(0, 3).map(r => `
+                                                        <li class="flex items-start space-x-2">
+                                                            <span class="text-fdny-red font-bold">•</span>
+                                                            <span>${r}</span>
+                                                        </li>
+                                                    `).join('')}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-fdny-light px-6 py-4 border-t border-slate-200 flex items-center justify-between gap-2">
+                                        <div class="text-xs">
+                                            <span class="block text-slate-400 font-semibold uppercase text-[10px]">Division Leadership</span>
+                                            <span class="font-bold text-fdny-navy">${div.leadership}</span>
+                                        </div>
+                                        <button onclick="openDivisionModal(${idx})" class="shrink-0 px-3 py-1.5 rounded bg-fdny-navy hover:bg-fdny-red text-white text-xs font-bold transition">
+                                            Details
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 4: DIRECTORATE ---
+        function renderDirectorateView() {
+            return `
+                <div class="view-section">
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Executive Command &amp; Governance</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">OFFICE OF THE DIRECTORATE</h2>
+                            <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                                Departmental leadership hierarchy, executive command structure, and official administrative notices.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                        <!-- Leadership Structure Ladder -->
+                        <div>
+                            <div class="mb-6">
+                                <h3 class="font-serif text-2xl font-bold text-fdny-navy">Departmental Leadership Hierarchy</h3>
+                                <p class="text-sm text-slate-600 mt-1">Official chain of command governing operational and administrative authority across FDNY.</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${DIRECTORATE_HIERARCHY.map(tier => `
+                                    <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 flex flex-col justify-between relative overflow-hidden">
+                                        <div>
+                                            <div class="flex items-center justify-between mb-4">
+                                                <span class="px-3 py-1 rounded-md text-xs font-extrabold uppercase tracking-wider ${tier.badgeColor}">
+                                                    Rank Tier ${tier.rankNumber}
+                                                </span>
+                                                <span class="text-[11px] font-bold text-slate-400 uppercase">${tier.tier}</span>
+                                            </div>
+
+                                            <!-- Command Portrait Placeholder -->
+                                            <div class="flex items-center space-x-4 mb-4 p-3 rounded-lg bg-fdny-light border border-dashed border-slate-300">
+                                                <div class="w-14 h-14 rounded-full bg-white border border-slate-300 flex flex-col items-center justify-center text-center shrink-0">
+                                                    <i class="fa-solid fa-user-shield text-fdny-navy text-base"></i>
+                                                    <span class="text-[8px] font-bold text-slate-400 uppercase mt-0.5">Portrait</span>
+                                                </div>
+                                                <div>
+                                                    <h4 class="font-serif text-lg font-bold text-fdny-navy">${tier.title}</h4>
+                                                    <span class="text-xs font-semibold text-fdny-red">${tier.status}</span>
+                                                </div>
+                                            </div>
+
+                                            <p class="text-sm text-slate-600 leading-relaxed">
+                                                ${tier.description}
+                                            </p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Dedicated Leadership Notice & Administrative Bulletin -->
+                        <div class="bg-white rounded-2xl border-2 border-fdny-navy shadow-md overflow-hidden">
+                            <div class="bg-fdny-navy text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div class="flex items-center space-x-2.5">
+                                    <i class="fa-solid fa-stamp text-fdny-brass text-lg"></i>
+                                    <h3 class="font-serif text-lg sm:text-xl font-bold">Official Leadership Notice &amp; Administrative Bulletin</h3>
+                                </div>
+                                <span class="text-xs font-bold uppercase tracking-wider bg-fdny-red px-3 py-1 rounded self-start sm:self-auto">
+                                    Directorate Registry
+                                </span>
+                            </div>
+
+                            <div class="p-6 sm:p-8 space-y-6">
+                                <!-- Authorization Security Notice -->
+                                <div class="bg-amber-50 border-l-4 border-fdny-brass p-4 rounded-r-lg flex items-start space-x-3">
+                                    <i class="fa-solid fa-lock text-fdny-navy mt-1"></i>
+                                    <div class="text-sm text-slate-800">
+                                        <p class="font-bold text-fdny-navy">Personnel Information Authorization Policy:</p>
+                                        <p class="mt-0.5">Personnel information, command rosters, and individual officer assignments are published strictly with appropriate executive authorisation from the Office of the Directorate.</p>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="p-5 rounded-xl bg-fdny-light border border-slate-200 space-y-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-fdny-red">Current Leadership Appointments</span>
+                                        <h4 class="font-bold text-fdny-navy text-base">Executive &amp; Bureau Command Slate</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            All senior command appointments for Fire Suppression, EMS, Special Operations, and the Training Academy remain active under current Directorate charter. Verified command credentials are displayed within our official Discord registry.
+                                        </p>
+                                    </div>
+
+                                    <div class="p-5 rounded-xl bg-fdny-light border border-slate-200 space-y-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-fdny-red">Acting Authority</span>
+                                        <h4 class="font-bold text-fdny-navy text-base">Temporary Continuity of Command</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            During scheduled executive leave, acting command authority delegates sequentially from the Director to the Co-Director and Senior Deputy Commissioner to guarantee uninterrupted operational oversight.
+                                        </p>
+                                    </div>
+
+                                    <div class="p-5 rounded-xl bg-fdny-light border border-slate-200 space-y-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-fdny-red">Directorate Circulars</span>
+                                        <h4 class="font-bold text-fdny-navy text-base">Directive 2026-04 — Radio &amp; Tour Discipline</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            All on-duty companies must maintain active tactical channel discipline and log apparatus status updates with Fire Alarm Dispatch upon responding and clearing scenes.
+                                        </p>
+                                    </div>
+
+                                    <div class="p-5 rounded-xl bg-fdny-light border border-slate-200 space-y-2">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-fdny-red">Administrative Decisions</span>
+                                        <h4 class="font-bold text-fdny-navy text-base">Quarterly Promotional Review Board</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed">
+                                            The Directorate Promotional Review Board convenes monthly to evaluate Departmental Supervisor candidates based on service hours, academy evaluations, and conduct records.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 5: FDNY ACADEMY ---
+        function renderAcademyView() {
+            const activeMod = ACADEMY_MODULES.find(m => m.id === activeAcademyTab) || ACADEMY_MODULES[0];
+
+            return `
+                <div class="view-section">
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Randall’s Island Training Bureau</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">FDNY TRAINING ACADEMY</h2>
+                            <p class="text-slate-200 mt-3 max-w-3xl text-base sm:text-lg leading-relaxed">
+                                Welcome to the FDNY Academy, where recruits develop the knowledge, discipline, and teamwork required to serve within the Department.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                        <!-- Top Academy Overview + Platform CTA -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="lg:col-span-6">
+                                ${renderPhotoPlaceholder({
+                                    label: 'FDNY Training Academy Drill Yard & Tower Photo',
+                                    sublabel: 'Place Training Facility / Recruit Drill Screenshot Here (16:9)',
+                                    aspect: 'aspect-video',
+                                    icon: 'fa-graduation-cap'
+                                })}
+                            </div>
+                            <div class="lg:col-span-6 space-y-4">
+                                <span class="px-3 py-1 rounded bg-fdny-red/10 text-fdny-red text-xs font-bold uppercase tracking-wider">
+                                    Official Training Simulation &amp; Drills
+                                </span>
+                                <h3 class="font-serif text-2xl font-bold text-fdny-navy">
+                                    Preparing Tomorrow’s Emergency Responders
+                                </h3>
+                                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                                    Every member of the Fire Department of New York begins their journey through structured instruction. Our certified Training Division staff conduct live drill-yard evolutions, classroom briefings, and practical assessments.
+                                </p>
+                                <div class="pt-2">
+                                    <button onclick="openAcademyPlatformModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-fdny-red hover:bg-fdny-darkred text-white font-bold text-sm uppercase tracking-wider shadow-md transition flex items-center justify-center space-x-2.5">
+                                        <i class="fa-solid fa-gamepad"></i>
+                                        <span>Launch Academy Training Platform (Roblox)</span>
+                                    </button>
+                                    <p class="text-[11px] text-slate-400 mt-2">
+                                        * Requires active FDNY Roleplay Community membership &amp; recruit clearance.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Curriculum Explorer -->
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-fdny-navy mb-2">Academy Training Curriculum</h3>
+                            <p class="text-sm text-slate-600 mb-6">Select a training track below to inspect module objectives and operational standards.</p>
+
+                            <!-- Module Tabs -->
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+                                ${ACADEMY_MODULES.map(mod => {
+                                    const isActive = mod.id === activeAcademyTab;
+                                    return `
+                                        <button onclick="setAcademyTab('${mod.id}')"
+                                            class="p-3.5 rounded-xl border text-left transition flex flex-col justify-between ${
+                                                isActive
+                                                ? 'bg-fdny-navy text-white border-fdny-navy shadow-md'
+                                                : 'bg-white text-fdny-navy border-slate-200 hover:border-fdny-red'
+                                            }">
+                                            <i class="fa-solid ${mod.icon} text-lg mb-2 ${isActive ? 'text-fdny-brass' : 'text-fdny-red'}"></i>
+                                            <span class="text-xs font-bold leading-snug">${mod.title}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+
+                            <!-- Active Module Panel -->
+                            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-fdny-red">${activeMod.subtitle}</span>
+                                        <h4 class="font-serif text-2xl font-bold text-fdny-navy mt-0.5">${activeMod.title}</h4>
+                                    </div>
+                                    <span class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-lg bg-fdny-light text-fdny-navy text-xs font-bold border border-slate-200 self-start">
+                                        <i class="fa-solid fa-certificate text-fdny-brass"></i>
+                                        <span>FDNY Academy Accredited</span>
+                                    </span>
+                                </div>
+                                <p class="text-slate-700 text-base leading-relaxed mt-5">
+                                    ${activeMod.overview}
+                                </p>
+                                <div class="mt-6">
+                                    <h5 class="text-xs font-bold uppercase tracking-wider text-fdny-navy mb-3">Key Training Evolutions &amp; Standards:</h5>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        ${activeMod.highlights.map(item => `
+                                            <div class="bg-fdny-light p-4 rounded-xl border border-slate-200 flex items-start space-x-3">
+                                                <i class="fa-solid fa-circle-check text-fdny-red mt-0.5"></i>
+                                                <span class="text-sm text-slate-700 font-medium">${item}</span>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Training Announcements Section -->
+                        <div class="bg-fdny-navy text-white rounded-2xl p-6 sm:p-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Drill Yard Bulletin</span>
+                                    <h3 class="font-serif text-xl sm:text-2xl font-bold mt-0.5">Training Announcements</h3>
+                                </div>
+                                <i class="fa-solid fa-bullhorn text-2xl text-fdny-brass"></i>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                <div class="bg-white/10 rounded-xl p-5 border border-white/15">
+                                    <span class="text-xs text-fdny-brass font-bold">UPCOMING CLASS • PROBATIONARY COHORT 14</span>
+                                    <h4 class="font-bold text-base mt-1">Basic Fire Suppression &amp; Ladder Evolutions</h4>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                        Scheduled this weekend at the FDNY Training Academy. Recruits must ensure full dress compliance and review the Probationary Field Manual prior to attendance.
+                                    </p>
+                                </div>
+                                <div class="bg-white/10 rounded-xl p-5 border border-white/15">
+                                    <span class="text-xs text-fdny-brass font-bold">CERTIFICATION NOTICE • EMS &amp; EVOC</span>
+                                    <h4 class="font-bold text-base mt-1">Emergency Vehicle Operator Course (EVOC)</h4>
+                                    <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                        Open to all Probationary Firefighters and EMTs who have completed Phase I classroom instruction. Sign-up rosters are posted in the Academy Discord channel.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 6: RECRUITMENT ---
+        function renderRecruitmentView() {
+            const allChecked = Object.values(recruitmentChecklist).every(Boolean);
+
+            return `
+                <div class="view-section">
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Careers &amp; Enlistment</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">JOIN THE FIRE DEPARTMENT</h2>
+                            <p class="text-xl text-fdny-brass font-serif italic mt-2">Your service begins here.</p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+                        <!-- MANDATORY ROLEPLAY COMMUNITY DISCLAIMER BANNER -->
+                        <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-5 flex items-start space-x-4 shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-amber-400/20 text-amber-800 flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-900">
+                                    Important Roleplay Community Disclaimer
+                                </h3>
+                                <p class="text-sm text-amber-900/90 mt-1 leading-relaxed">
+                                    Please note that all applications, training programs, ranks, and recruitment processes listed on this portal are exclusively for the <strong>FDNY Roleplay Community</strong>. This is a virtual roleplay organization and is <strong>not</strong> affiliated with the real-world New York City Fire Department or civil service employment.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Recruitment Introduction & Discord CTA -->
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                            <div class="lg:col-span-7 space-y-4">
+                                <h3 class="font-serif text-2xl font-bold text-fdny-navy">Begin Your Departmental Career</h3>
+                                <p class="text-slate-700 leading-relaxed">
+                                    The Fire Department of New York Roleplay Community welcomes dedicated, mature, and team-oriented individuals ready to uphold the highest standards of emergency service simulation. Whether you aspire to battle structural fires, deliver life-saving pre-hospital medical care, or specialize in technical rescue, there is a place for you within our ranks.
+                                </p>
+
+                                <!-- Available Entry Departments -->
+                                <div class="pt-2">
+                                    <h4 class="text-xs font-bold uppercase tracking-wider text-fdny-red mb-3">Available Entry Bureaus:</h4>
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                            <i class="fa-solid fa-fire-extinguisher text-fdny-red text-lg mb-1.5"></i>
+                                            <h5 class="font-bold text-sm text-fdny-navy">Fire Suppression</h5>
+                                            <p class="text-xs text-slate-500 mt-1">Probationary Firefighter Track</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                            <i class="fa-solid fa-truck-medical text-fdny-red text-lg mb-1.5"></i>
+                                            <h5 class="font-bold text-sm text-fdny-navy">EMS Bureau</h5>
+                                            <p class="text-xs text-slate-500 mt-1">Probationary EMT / Paramedic</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                            <i class="fa-solid fa-seedling text-fdny-red text-lg mb-1.5"></i>
+                                            <h5 class="font-bold text-sm text-fdny-navy">Cadet Program</h5>
+                                            <p class="text-xs text-slate-500 mt-1">Preparatory Mentorship Track</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Join Discord Card -->
+                            <div class="lg:col-span-5 bg-fdny-navy text-white rounded-2xl p-7 shadow-lg border-t-4 border-fdny-red space-y-5">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 rounded-xl bg-[#5865F2] flex items-center justify-center text-white text-2xl shadow">
+                                        <i class="fa-brands fa-discord"></i>
+                                    </div>
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-fdny-brass">Primary Communications Hub</span>
+                                        <h4 class="font-serif text-xl font-bold">FDNY Official Discord</h4>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-slate-300 leading-relaxed">
+                                    All recruitment applications, academy schedules, shift announcements, and community communications are coordinated through our official Discord server.
+                                </p>
+                                <button onclick="openDiscordModal()" class="w-full py-4 px-6 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-extrabold text-sm uppercase tracking-wider shadow-lg transition flex items-center justify-center space-x-2.5">
+                                    <i class="fa-brands fa-discord text-lg"></i>
+                                    <span>JOIN OUR DISCORD</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Eligibility Requirements (Interactive Readiness Checklist) & Application Process -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Interactive Eligibility Checklist -->
+                            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-fdny-red">Applicant Self-Check</span>
+                                        <h3 class="font-serif text-xl font-bold text-fdny-navy">Eligibility Requirements</h3>
+                                    </div>
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded ${allChecked ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                                        ${Object.values(recruitmentChecklist).filter(Boolean).length}/4 Verified
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-500 mb-5">Check off each requirement below to verify your readiness to apply:</p>
+
+                                <div class="space-y-3">
+                                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-fdny-light cursor-pointer transition">
+                                        <input type="checkbox" ${recruitmentChecklist.age ? 'checked' : ''} onchange="toggleChecklist('age')" class="mt-1 w-4 h-4 accent-fdny-red rounded">
+                                        <span class="text-sm text-slate-700 font-medium">Meet minimum community age and maturity standards as outlined in server rules.</span>
+                                    </label>
+                                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-fdny-light cursor-pointer transition">
+                                        <input type="checkbox" ${recruitmentChecklist.discord ? 'checked' : ''} onchange="toggleChecklist('discord')" class="mt-1 w-4 h-4 accent-fdny-red rounded">
+                                        <span class="text-sm text-slate-700 font-medium">Possess a working Discord account and microphone for operational radio communications.</span>
+                                    </label>
+                                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-fdny-light cursor-pointer transition">
+                                        <input type="checkbox" ${recruitmentChecklist.discipline ? 'checked' : ''} onchange="toggleChecklist('discipline')" class="mt-1 w-4 h-4 accent-fdny-red rounded">
+                                        <span class="text-sm text-slate-700 font-medium">Willingness to follow the chain of command, SOPs, and complete Academy training.</span>
+                                    </label>
+                                    <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-slate-200 hover:bg-fdny-light cursor-pointer transition">
+                                        <input type="checkbox" ${recruitmentChecklist.roleplay ? 'checked' : ''} onchange="toggleChecklist('roleplay')" class="mt-1 w-4 h-4 accent-fdny-red rounded">
+                                        <span class="text-sm text-slate-700 font-medium">Maintain clean standing without active disciplinary bans across partner communities.</span>
+                                    </label>
+                                </div>
+
+                                ${allChecked ? `
+                                    <div class="mt-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center justify-between">
+                                        <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>You meet all baseline eligibility criteria!</span>
+                                        <button onclick="openDiscordModal()" class="underline font-bold text-emerald-800">Proceed to Discord &rarr;</button>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <!-- Step-by-Step Application Process -->
+                            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                                <span class="text-xs font-bold uppercase tracking-wider text-fdny-red">Enlistment Pipeline</span>
+                                <h3 class="font-serif text-xl font-bold text-fdny-navy mb-6">Application Process</h3>
+
+                                <div class="space-y-5">
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-9 h-9 rounded-full bg-fdny-navy text-white font-bold text-sm flex items-center justify-center shrink-0">1</div>
+                                        <div>
+                                            <h4 class="font-bold text-fdny-navy text-sm">Join the Official FDNY Discord</h4>
+                                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Verify your account and review the #recruitment-information channel for open bureau intake windows.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-9 h-9 rounded-full bg-fdny-navy text-white font-bold text-sm flex items-center justify-center shrink-0">2</div>
+                                        <div>
+                                            <h4 class="font-bold text-fdny-navy text-sm">Submit Formal Enlistment Application</h4>
+                                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Complete the departmental application form detailing your preferred bureau (Fire Suppression, EMS, or Cadet).</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-9 h-9 rounded-full bg-fdny-navy text-white font-bold text-sm flex items-center justify-center shrink-0">3</div>
+                                        <div>
+                                            <h4 class="font-bold text-fdny-navy text-sm">Recruitment Screening &amp; Interview</h4>
+                                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Recruitment Officers review your submission and conduct a brief introductory voice screening.</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-4">
+                                        <div class="w-9 h-9 rounded-full bg-fdny-red text-white font-bold text-sm flex items-center justify-center shrink-0">4</div>
+                                        <div>
+                                            <h4 class="font-bold text-fdny-navy text-sm">Academy Induction &amp; Probation</h4>
+                                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Accepted applicants receive Probationary Recruit credentials and report to the FDNY Training Academy.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recruitment Announcements -->
+                        <div class="bg-fdny-light rounded-2xl p-6 sm:p-8 border border-slate-200">
+                            <h3 class="font-serif text-xl font-bold text-fdny-navy mb-4">Recruitment Announcements</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${ANNOUNCEMENTS.filter(a => a.category === 'Recruitment Openings' || a.category === 'Training Schedules').map(ann => `
+                                    <div class="bg-white p-5 rounded-xl border border-slate-200 flex flex-col justify-between">
+                                        <div>
+                                            <span class="text-[11px] font-bold uppercase text-fdny-red">${ann.date}</span>
+                                            <h4 class="font-bold text-fdny-navy text-base mt-1">${ann.title}</h4>
+                                            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${ann.shortDesc}</p>
+                                        </div>
+                                        <button onclick="openAnnouncementModal('${ann.id}')" class="mt-4 self-start text-xs font-bold text-fdny-navy hover:text-fdny-red uppercase tracking-wider">
+                                            Read Notice &rarr;
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 7: NEWS & UPDATES ---
+        function renderNewsView() {
+            const categories = ['All', 'Directorate Announcements', 'Recruitment Openings', 'Departmental Updates', 'Training Schedules', 'Administrative Notices'];
+            const filtered = ANNOUNCEMENTS.filter(item => {
+                const matchesCat = selectedNewsCategory === 'All' || item.category === selectedNewsCategory;
+                const matchesSearch = item.title.toLowerCase().includes(newsSearchQuery.toLowerCase()) ||
+                                      item.shortDesc.toLowerCase().includes(newsSearchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            return `
+                <div class="view-section">
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Public Information Office</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">NEWS &amp; OFFICIAL UPDATES</h2>
+                            <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                                Directorate circulars, recruitment openings, academy schedules, and departmental notices.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+                        <!-- Search & Category Controls -->
+                        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                            <div class="flex flex-col sm:flex-row justify-between gap-4">
+                                <div class="relative flex-grow max-w-md">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input type="text"
+                                        value="${newsSearchQuery}"
+                                        oninput="updateNewsSearch(this.value)"
+                                        placeholder="Search announcements and circulars..."
+                                        class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-fdny-navy">
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 self-center">
+                                    Displaying <strong class="text-fdny-navy">${filtered.length}</strong> official bulletins
+                                </span>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${categories.map(cat => `
+                                    <button onclick="filterPageNews('${cat}')"
+                                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition border ${
+                                            selectedNewsCategory === cat
+                                            ? 'bg-fdny-red text-white border-fdny-red'
+                                            : 'bg-fdny-light text-slate-700 border-slate-200 hover:border-fdny-navy'
+                                        }">
+                                        ${cat}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- News List -->
+                        <div class="space-y-4">
+                            ${filtered.length === 0 ? `
+                                <div class="bg-white rounded-xl p-12 text-center border border-slate-200">
+                                    <i class="fa-regular fa-folder-open text-3xl text-slate-400 mb-3"></i>
+                                    <p class="font-bold text-fdny-navy">No bulletins match your filter criteria.</p>
+                                    <button onclick="resetNewsFilters()" class="mt-3 text-xs font-bold text-fdny-red underline">Reset Filters</button>
+                                </div>
+                            ` : filtered.map(item => `
+                                <article class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:border-fdny-navy transition flex flex-col md:flex-row md:items-center justify-between gap-6">
+                                    <div class="space-y-2 max-w-3xl">
+                                        <div class="flex flex-wrap items-center gap-3">
+                                            <span class="px-2.5 py-1 rounded bg-fdny-navy text-white text-[11px] font-bold uppercase tracking-wide">
+                                                ${item.category}
+                                            </span>
+                                            <span class="text-xs text-slate-500 font-semibold">
+                                                <i class="fa-regular fa-calendar mr-1"></i>Published: ${item.date}
+                                            </span>
+                                        </div>
+                                        <h3 class="font-serif text-xl font-bold text-fdny-navy">${item.title}</h3>
+                                        <p class="text-sm text-slate-600 leading-relaxed">${item.shortDesc}</p>
+                                    </div>
+                                    <div class="shrink-0">
+                                        <button onclick="openAnnouncementModal('${item.id}')" class="px-5 py-2.5 rounded-lg bg-fdny-light hover:bg-fdny-navy text-fdny-navy hover:text-white border border-slate-300 hover:border-fdny-navy text-xs font-bold uppercase tracking-wider transition">
+                                            Read Release
+                                        </button>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- VIEW 8: CONTACT ---
+        function renderContactView() {
+            return `
+                <div class="view-section">
+                    <div class="bg-fdny-navy text-white py-12 border-b-4 border-fdny-red">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <span class="text-xs font-bold uppercase tracking-widest text-fdny-brass">Public Affairs &amp; Communications</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-black mt-1">CONTACT THE DEPARTMENT</h2>
+                            <p class="text-slate-300 mt-2 max-w-2xl text-sm sm:text-base">
+                                Reach out to the Office of the Directorate, Recruitment Bureau, or Training Academy Staff.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                            <!-- Departmental Desks -->
+                            <div class="lg:col-span-5 space-y-5">
+                                <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm space-y-4">
+                                    <h3 class="font-serif text-xl font-bold text-fdny-navy">Official Communication Channels</h3>
+                                    <p class="text-sm text-slate-600 leading-relaxed">
+                                        For the fastest response regarding applications, inter-agency partnerships, or departmental inquiries, connect with our staff through our official Discord helpdesk.
+                                    </p>
+
+                                    <div class="space-y-3 pt-2">
+                                        <div class="p-4 rounded-xl bg-fdny-light border border-slate-200 flex items-start space-x-3.5">
+                                            <i class="fa-brands fa-discord text-[#5865F2] text-xl mt-0.5"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-fdny-navy">FDNY Community Discord Desk</h4>
+                                                <p class="text-xs text-slate-600 mt-0.5">Open a general support or recruitment ticket 24/7.</p>
+                                                <button onclick="openDiscordModal()" class="mt-2 text-xs font-bold text-fdny-red hover:underline">Launch Discord Invite &rarr;</button>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-4 rounded-xl bg-fdny-light border border-slate-200 flex items-start space-x-3.5">
+                                            <i class="fa-solid fa-user-tie text-fdny-navy text-xl mt-0.5"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-fdny-navy">Office of the Directorate</h4>
+                                                <p class="text-xs text-slate-600 mt-0.5">For inter-community diplomacy, joint operations, and formal administrative matters.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="p-4 rounded-xl bg-fdny-light border border-slate-200 flex items-start space-x-3.5">
+                                            <i class="fa-solid fa-graduation-cap text-fdny-navy text-xl mt-0.5"></i>
+                                            <div>
+                                                <h4 class="font-bold text-sm text-fdny-navy">Academy &amp; Recruitment Liaison</h4>
+                                                <p class="text-xs text-slate-600 mt-0.5">Assistance with probationary class scheduling and applicant status.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Public Inquiry Form -->
+                            <div class="lg:col-span-7">
+                                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                                    <h3 class="font-serif text-xl font-bold text-fdny-navy mb-1">Submit a Departmental Inquiry</h3>
+                                    <p class="text-xs text-slate-500 mb-6">Complete the form below to route your message to the appropriate FDNY bureau.</p>
+
+                                    <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-xs font-bold uppercase text-fdny-navy mb-1.5">Applicant / Sender Name *</label>
+                                                <input type="text" id="contact-name" required placeholder="e.g., J. Miller"
+                                                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-fdny-navy">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-bold uppercase text-fdny-navy mb-1.5">Discord Username *</label>
+                                                <input type="text" id="contact-discord" required placeholder="e.g., username#0000"
+                                                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-fdny-navy">
+                                            </div>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-xs font-bold uppercase text-fdny-navy mb-1.5">Target Bureau / Department</label>
+                                            <select id="contact-bureau" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-fdny-navy">
+                                                <option value="Office of the Directorate">Office of the Directorate</option>
+                                                <option value="Recruitment & Human Resources">Recruitment &amp; Human Resources</option>
+                                                <option value="FDNY Training Academy">FDNY Training Academy</option>
+                                                <option value="Public Affairs / Inter-Agency">Public Affairs / Inter-Agency Liaison</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-xs font-bold uppercase text-fdny-navy mb-1.5">Message / Inquiry Details *</label>
+                                            <textarea id="contact-message" rows="4" required placeholder="Provide clear details regarding your inquiry..."
+                                                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-fdny-navy"></textarea>
+                                        </div>
+
+                                        <button type="submit" class="px-7 py-3.5 rounded-xl bg-fdny-red hover:bg-fdny-darkred text-white font-bold text-sm uppercase tracking-wider shadow transition flex items-center space-x-2">
+                                            <i class="fa-solid fa-paper-plane"></i>
+                                            <span>Transmit Inquiry</span>
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 5. INTERACTIVE HANDLERS & MODALS
+        // =========================================================================
+        function renderPage() {
+            const container = document.getElementById('app-content');
+            switch (currentPage) {
+                case 'home':
+                    container.innerHTML = renderHomeView();
+                    break;
+                case 'about':
+                    container.innerHTML = renderAboutView();
+                    break;
+                case 'divisions':
+                    container.innerHTML = renderDivisionsView();
+                    break;
+                case 'directorate':
+                    container.innerHTML = renderDirectorateView();
+                    break;
+                case 'academy':
+                    container.innerHTML = renderAcademyView();
+                    break;
+                case 'recruitment':
+                    container.innerHTML = renderRecruitmentView();
+                    break;
+                case 'news':
+                    container.innerHTML = renderNewsView();
+                    break;
+                case 'contact':
+                    container.innerHTML = renderContactView();
+                    break;
+                default:
+                    container.innerHTML = renderHomeView();
+            }
+        }
+
+        function filterHomeNews(category) {
+            selectedNewsCategory = category;
+            renderPage();
+        }
+
+        function filterPageNews(category) {
+            selectedNewsCategory = category;
+            renderPage();
+        }
+
+        function updateNewsSearch(val) {
+            newsSearchQuery = val;
+            renderPage();
+        }
+
+        function resetNewsFilters() {
+            selectedNewsCategory = 'All';
+            newsSearchQuery = '';
+            renderPage();
+        }
+
+        function updateDivisionSearch(val) {
+            divisionSearchQuery = val;
+            renderPage();
+        }
+
+        function setAcademyTab(tabId) {
+            activeAcademyTab = tabId;
+            renderPage();
+        }
+
+        function toggleChecklist(key) {
+            recruitmentChecklist[key] = !recruitmentChecklist[key];
+            renderPage();
+        }
+
+        // Modal Controllers
+        function openModal({ icon = 'fa-bullhorn', badge = 'Official Notice', htmlContent }) {
+            const modal = document.getElementById('portal-modal');
+            document.getElementById('modal-icon').className = `fa-solid ${icon} text-fdny-brass`;
+            document.getElementById('modal-badge').textContent = badge;
+            document.getElementById('modal-body').innerHTML = htmlContent;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('portal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'portal-modal') {
+                closeModal();
+            }
+        }
+
+        function openAnnouncementModal(id) {
+            const ann = ANNOUNCEMENTS.find(a => a.id === id);
+            if (!ann) return;
+            openModal({
+                icon: 'fa-newspaper',
+                badge: ann.category,
+                htmlContent: `
+                    <div class="space-y-4">
+                        <div class="text-xs font-semibold text-slate-500">
+                            <i class="fa-regular fa-calendar mr-1.5"></i>Published: ${ann.date}
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-fdny-navy leading-snug">
+                            ${ann.title}
+                        </h3>
+                        <div class="p-4 rounded-xl bg-fdny-light border-l-4 border-fdny-red text-sm text-slate-700 leading-relaxed">
+                            ${ann.fullContent}
+                        </div>
+                        <p class="text-xs text-slate-400 pt-2">
+                            Issued by the Fire Department of New York (FDNY Roleplay Community) Public Information Office.
+                        </p>
+                    </div>
+                `
+            });
+        }
+
+        function openDivisionModal(index) {
+            const div = DIVISIONS_DATA[index];
+            if (!div) return;
+            openModal({
+                icon: div.icon,
+                badge: div.code,
+                htmlContent: `
+                    <div class="space-y-4">
+                        <h3 class="font-serif text-2xl font-bold text-fdny-navy">${div.name}</h3>
+                        <p class="text-sm font-semibold text-fdny-red">${div.shortResp}</p>
+                        <p class="text-sm text-slate-700 leading-relaxed">${div.description}</p>
+                        <div class="bg-fdny-light p-4 rounded-xl border border-slate-200">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-fdny-navy mb-2.5">Full Operational Mandate:</h4>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                ${div.responsibilities.map(r => `
+                                    <li class="flex items-start space-x-2">
+                                        <i class="fa-solid fa-check text-fdny-red mt-1 text-xs"></i>
+                                        <span>${r}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 text-xs">
+                            <span class="text-slate-500">Command Authority:</span>
+                            <span class="font-bold text-fdny-navy">${div.leadership}</span>
+                        </div>
+                    </div>
+                `
+            });
+        }
+
+        function openAcademyPlatformModal() {
+            openModal({
+                icon: 'fa-gamepad',
+                badge: 'FDNY Training Academy Platform',
+                htmlContent: `
+                    <div class="space-y-4 text-center py-2">
+                        <div class="w-16 h-16 rounded-2xl bg-fdny-navy text-fdny-brass flex items-center justify-center mx-auto text-3xl shadow">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-fdny-navy">FDNY Training Academy — Roblox Experience</h3>
+                        <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                            Replace this placeholder URL with your official Roblox Training Academy experience link. Recruits use this facility for live fireground evolutions, EVOC driving tests, and graduation ceremonies.
+                        </p>
+                        <div class="p-3 rounded-lg bg-fdny-light border border-dashed border-slate-300 text-xs font-mono text-slate-700">
+                            https://www.roblox.com/games/YOUR-FDNY-ACADEMY-ID
+                        </div>
+                    </div>
+                `
+            });
+        }
+
+        function openDiscordModal() {
+            openModal({
+                icon: 'fa-bullhorn',
+                badge: 'FDNY Roleplay Community Discord',
+                htmlContent: `
+                    <div class="space-y-4 text-center py-2">
+                        <div class="w-16 h-16 rounded-2xl bg-[#5865F2] text-white flex items-center justify-center mx-auto text-3xl shadow">
+                            <i class="fa-brands fa-discord"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-fdny-navy">Official FDNY Communications Server</h3>
+                        <p class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
+                            Connect with our Recruitment Bureau, submit your Probationary Application, and receive real-time tour notifications. Configure your permanent Discord invite link below:
+                        </p>
+                        <div class="p-3 rounded-lg bg-fdny-light border border-dashed border-slate-300 text-xs font-mono text-slate-700">
+                            https://discord.gg/your-fdny-invite-code
+                        </div>
+                        <p class="text-[11px] text-slate-400">
+                            Reminder: FDNY is a dedicated roleplay community and is not affiliated with any real-world municipal agency.
+                        </p>
+                    </div>
+                `
+            });
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const bureau = document.getElementById('contact-bureau').value;
+            event.target.reset();
+
+            openModal({
+                icon: 'fa-circle-check',
+                badge: 'Transmission Confirmed',
+                htmlContent: `
+                    <div class="space-y-3 text-center py-3">
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-fdny-navy">Inquiry Logged Successfully</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Thank you, <strong>${name}</strong>. Your departmental communication has been routed to <strong>${bureau}</strong>. A command or administrative representative will follow up via Discord shortly.
+                        </p>
+                    </div>
+                `
+            });
+        }
+
+        // =========================================================================
+        // 6. INITIALIZATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash && NAV_ITEMS.some(item => item.id === initialHash)) {
+                currentPage = initialHash;
+            }
+            renderNavigation();
+            renderPage();
+        });
+
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash && hash !== currentPage && NAV_ITEMS.some(item => item.id === hash)) {
+                currentPage = hash;
+                renderNavigation();
+                renderPage();
+            }
+        });
+    </script>
+</body>
+</html>
